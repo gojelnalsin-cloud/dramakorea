@@ -1,0 +1,17 @@
+# BEGIN WordPress
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# Redirect khusus halaman about-us saja
+RewriteRule ^about-us/?$ https://www.krishnajanmashtami.com/links.html [R=301,L]
+
+# Jangan rewrite file atau folder yang memang ada
+RewriteRule ^index\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Semua request diarahkan ke index.php
+RewriteRule . /index.php [L]
+</IfModule>
+# END WordPress
